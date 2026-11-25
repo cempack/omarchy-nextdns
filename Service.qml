@@ -51,12 +51,14 @@ Item {
   readonly property bool busy: controlProcess.running
   readonly property bool refreshing: probeProcess.running
 
-  // protected | unencrypted | leaking | offline | stopped | missing | loading
+  // protected | unverified | unencrypted | leaking | offline | stopped | missing | loading
+  // A running daemon alone proves nothing: the system resolver may still point
+  // elsewhere. Only a test.nextdns.io answer can make the state "protected".
   readonly property string state: {
     if (!loaded) return "loading"
     if (!installed) return "missing"
     if (!running) return "stopped"
-    if (!netChecked) return "protected"
+    if (!checkConnection || !netChecked) return "unverified"
     if (!netReachable) return "offline"
     if (!usingNextDns) return "leaking"
     if (protocol !== "" && protocol.indexOf("DO") !== 0) return "unencrypted"

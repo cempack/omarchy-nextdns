@@ -96,6 +96,7 @@ Panel {
   readonly property string metaText: {
     switch (st) {
     case "protected": return dns.protocol !== "" ? strings.t("meta.protectedVia").arg(dns.protocol) : strings.t("meta.protected")
+    case "unverified": return strings.t(dns.checkConnection ? "meta.checking" : "meta.unverified")
     case "unencrypted": return strings.t("meta.unencrypted").arg(dns.protocol)
     case "leaking": return strings.t("meta.leaking")
     case "offline": return strings.t("meta.offline")
@@ -122,6 +123,7 @@ Panel {
   readonly property string hintText: dns.lastError !== "" ? strings.t(dns.lastError)
     : st === "unencrypted" ? strings.t("hint.unencrypted")
     : st === "leaking" ? strings.t("hint.leaking")
+    : st === "unverified" && !dns.checkConnection ? strings.t("hint.unverified")
     : ""
 
   function toggleService() {
@@ -174,7 +176,7 @@ Panel {
     function show(): void { root.open() }
     function hide(): void { root.close() }
     function toggle(): void { root.toggle() }
-    function refresh(): string { dns.refresh(true, true, true); return "ok" }
+    function refresh(): string { dns.refresh(true, root.opened && root.showStats, true); return "ok" }
     function status(): string { return dns.state }
   }
 

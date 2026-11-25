@@ -6,7 +6,9 @@ See at a glance whether your DNS is really going through
 
 ![The NextDNS panel](preview.png)
 
-- **Bar icon**: the NextDNS logo when you're protected. A `!` is cut out of it
+- **Bar icon**: the NextDNS logo when the service runs. The panel only says
+  "Protected" once test.nextdns.io confirms lookups reach NextDNS; with that
+  check turned off it says "not verified". A `!` is cut out of the logo
   when lookups go out unencrypted, and it turns red when DNS bypasses NextDNS
   or can't reach it. An outline with a slash means the service is stopped.
 - **Switch** to start or stop the `nextdns` service.
@@ -60,8 +62,8 @@ authentication prompt (`pkexec nextdns start|stop`). Nothing else needs root.
   over which protocol. Called when the panel opens, on refresh, and about every
   5 minutes. Turn off **Verify via test.nextdns.io** to stop it.
 - **https://api.nextdns.io**: only if you saved an API key, only while the
-  panel is open, and at most once a minute. Three read-only analytics requests
-  for your profile.
+  panel is open with stats shown (IPC `refresh` follows the same rule), and at
+  most once a minute. Three read-only analytics requests for your profile.
 
 ## Settings
 
