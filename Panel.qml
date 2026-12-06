@@ -24,7 +24,7 @@ Panel {
   readonly property color faint: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.1)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
-  readonly property string st: dns.state
+  readonly property string st: dns.status
   // Unencrypted still filters, so it gets the "!" but not the red: red is
   // kept for DNS that escapes NextDNS or cannot reach it.
   readonly property bool danger: st === "leaking" || st === "offline"
@@ -169,7 +169,7 @@ Panel {
     pluginDir: String(Qt.resolvedUrl(".")).replace(/^file:\/\//, "").replace(/\/$/, "")
   }
 
-  ShellIpc {
+  Commons.ShellIpc {
     target: root.ipcTarget
     function open(): void { root.open() }
     function close(): void { root.close() }
@@ -177,11 +177,15 @@ Panel {
     function hide(): void { root.close() }
     function toggle(): void { root.toggle() }
     function refresh(): string { dns.refresh(true, root.opened && root.showStats, true); return "ok" }
-    function status(): string { return dns.state }
+    function status(): string { return dns.status }
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // A top or bottom bar gives the widget one icon slot of width and the bar's
+  // thickness of height; a left or right bar swaps the two.
+  readonly property bool vertical: bar ? bar.vertical === true : false
+  readonly property int barSize: bar ? bar.barSize : 0
+  implicitWidth: vertical ? Math.max(button.implicitWidth, barSize) : button.implicitWidth
+  implicitHeight: vertical ? button.implicitHeight : Math.max(button.implicitHeight, barSize)
 
   BarIconButton {
     id: button
@@ -465,7 +469,8 @@ Panel {
       width: parent.width
       text: figure.value
       textFormat: Text.PlainText
-      color: figure.highlight ? root.accent : root.foreground
+      // Tinted, not swapped: on a monochrome theme the accent alone is dimmer than the text.
+      color: figure.highlight ? Util.mix(root.foreground, root.accent, 0.45) : root.foreground
       font.family: root.fontFamily
       font.pixelSize: Style.font.title
       font.bold: true

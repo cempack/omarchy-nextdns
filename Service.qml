@@ -54,7 +54,7 @@ Item {
   // protected | unverified | unencrypted | leaking | offline | stopped | missing | loading
   // A running daemon alone proves nothing: the system resolver may still point
   // elsewhere. Only a test.nextdns.io answer can make the state "protected".
-  readonly property string state: {
+  readonly property string status: {
     if (!loaded) return "loading"
     if (!installed) return "missing"
     if (!running) return "stopped"
