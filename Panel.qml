@@ -256,7 +256,7 @@ Panel {
             iconComponent: Component {
               NextDnsIcon {
                 iconSize: Style.font.display
-                color: root.danger ? root.urgent : root.stopped ? root.foreground : root.accent
+                color: root.danger ? root.urgent : root.stopped ? root.foreground : Util.mix(root.foreground, root.accent, 0.45)
                 mark: root.mark
               }
             }

@@ -1,94 +1,64 @@
-# NextDNS for Omarchy
+<h1 align="center">NextDNS for Omarchy</h1>
 
-See at a glance whether your DNS is really going through
-[NextDNS](https://nextdns.io), and what it blocked today, from the
-[Omarchy](https://omarchy.org) bar.
+<p align="center">
+  See whether your DNS really goes through NextDNS, and what it blocked today.
+</p>
 
-![The NextDNS panel](preview.png)
+<p align="center">
+  <img alt="Omarchy plugin" src="https://img.shields.io/badge/Omarchy-plugin-8D8D8D">
+  <img alt="Version 1.2.3" src="https://img.shields.io/badge/version-1.2.3-8D8D8D">
+  <img alt="Verified by test.nextdns.io" src="https://img.shields.io/badge/verified%20by-test.nextdns.io-8D8D8D">
+  <img alt="English and French" src="https://img.shields.io/badge/i18n-en%20%7C%20fr-8D8D8D">
+  <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-8D8D8D">
+</p>
 
-- **Bar icon**: the NextDNS logo when the service runs. The panel only says
-  "Protected" once test.nextdns.io confirms lookups reach NextDNS; with that
-  check turned off it says "not verified". A `!` is cut out of the logo
-  when lookups go out unencrypted, and it turns red when DNS bypasses NextDNS
-  or can't reach it. An outline with a slash means the service is stopped.
-- **Switch** to start or stop the `nextdns` service.
-- **Last 24 hours**: queries, blocked count and share, an hourly chart (hover a
-  bar for that hour) and your most blocked domains.
-- **Footer**: the NextDNS server you're using, your public IP, and links to the
-  dashboard's analytics, logs and setup pages.
-
-Works with Omarchy 4 (the Quickshell-based shell). English and French.
-
-## Requirements
-
-- The [NextDNS CLI](https://github.com/nextdns/nextdns/wiki), installed and
-  configured with a profile (`sh -c "$(curl -sL https://nextdns.io/install)"`)
-- `python3` and `pkexec`, which ship with Omarchy
+<p align="center">
+  <img alt="Protected, with the last 24 hours" src="screenshots/panel.png" width="340">
+  <img alt="DNS bypassing NextDNS" src="screenshots/bypassing.png" width="340">
+</p>
 
 ## Install
+
+You need the [NextDNS CLI](https://github.com/nextdns/nextdns/wiki) set up with a profile.
 
 ```sh
 omarchy plugin add https://github.com/cempack/omarchy-nextdns.git --enable
 ```
 
-That clones the plugin and puts its icon in the bar. Click it to open the panel.
+For the last 24 hours, paste an API key from [my.nextdns.io/account](https://my.nextdns.io/account) into the panel and press Enter. It is saved to `~/.config/nextdns/api-key`, readable only by you.
 
-### Stats (optional)
+## The bar icon
 
-The panel asks for a NextDNS API key to show the last 24 hours. Copy yours from
-the bottom of [my.nextdns.io/account](https://my.nextdns.io/account), paste it
-into the panel and press **Enter**. It is saved to `~/.config/nextdns/api-key`,
-readable only by you.
+| | |
+| --- | --- |
+| logo | protected, confirmed by test.nextdns.io |
+| logo with `!` | lookups go out unencrypted |
+| red `!` | DNS bypasses NextDNS, or cannot reach it |
+| crossed outline | the service is stopped |
 
-Don't want stats? Click **Not now**. The eye button in the footer brings them back.
+Left-click opens the panel, right-click refreshes, middle-click opens the dashboard.
 
-## Use it
+## Keys
 
-**Bar icon**: left-click opens the panel, right-click refreshes, middle-click
-opens the NextDNS dashboard.
+`s` start or stop · `r` refresh · `a` analytics · `l` logs · `d` dashboard · `k` account page
 
-**Panel keys**: `s` start/stop the service · `r` refresh · `d` dashboard ·
-`l` query logs · `a` analytics · `k` account page (for the API key) · `Esc` close.
-
-Starting or stopping the service asks for your password through Omarchy's
-authentication prompt (`pkexec nextdns start|stop`). Nothing else needs root.
+Starting or stopping asks for your password (`pkexec nextdns start|stop`). Nothing else needs root.
 
 ## What it talks to
 
-- **The `nextdns` CLI**: only `nextdns status` and `nextdns config`, which work
-  without root. (Commands such as `cache-stats` re-run themselves through
-  `sudo`, which would keep waking a fingerprint reader, so they are not used.)
-- **https://test.nextdns.io**: tells whether lookups really reach NextDNS, and
-  over which protocol. Called when the panel opens, on refresh, and about every
-  5 minutes. Turn off **Verify via test.nextdns.io** to stop it.
-- **https://api.nextdns.io**: only if you saved an API key, only while the
-  panel is open with stats shown (IPC `refresh` follows the same rule), and at
-  most once a minute. Three read-only analytics requests for your profile.
+- `nextdns status` and `nextdns config`, which need no root.
+- `https://test.nextdns.io`, when the panel opens and about every 5 minutes.
+- `https://api.nextdns.io`, only with a saved key and only while the panel shows stats.
 
 ## Settings
 
-Change them with `omarchy bar set io.github.cempack.nextdns <key> <value> --json`:
-
-| Key | Default | |
-|---|---|---|
-| `cliPath` | `nextdns` | Command used to reach the daemon |
-| `refreshIntervalSec` | `30` | How often the local status is read |
-| `checkConnection` | `true` | Verify via test.nextdns.io |
-| `showStats` | `true` | Show the last 24 hours in the panel |
-| `apiKeyFile` | `~/.config/nextdns/api-key` | Where the API key is stored |
+`cliPath` · `refreshIntervalSec` · `checkConnection` · `showStats` · `apiKeyFile`, set with `omarchy bar set io.github.cempack.nextdns <key> <value> --json`.
 
 ## Remove
 
 ```sh
 omarchy plugin remove io.github.cempack.nextdns
-rm -f ~/.config/nextdns/api-key   # if you saved an API key
+rm -f ~/.config/nextdns/api-key
 ```
 
-## Credits
-
-Not affiliated with NextDNS. The NextDNS logo comes from
-[Simple Icons](https://simpleicons.org) (CC0); NextDNS is a trademark of NextDNS Inc.
-
-## License
-
-[MIT](LICENSE)
+Not affiliated with NextDNS. Logo from [Simple Icons](https://simpleicons.org) (CC0). [MIT](LICENSE).
